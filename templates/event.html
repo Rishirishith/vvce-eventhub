@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}{{ event.title }} - VVCE EventHub{% endblock %}
+
+{% block content %}
+  <a class="text-decoration-none" href="{{ url_for('index') }}">&larr; All events</a>
+  <div class="row g-4 mt-1">
+    <div class="col-lg-7">
+      <img class="img-fluid rounded shadow-sm w-100" src="{{ event.poster_url }}" alt="Poster for {{ event.title }}"
+           style="max-height: 480px; object-fit: cover;">
+      <div class="mt-4">
+        <span class="badge text-bg-primary">{{ event.event_type }}</span>
+        <h1 class="mt-2">{{ event.title }}</h1>
+        <p class="text-secondary">{{ event.event_date }} · {{ event.venue }}</p>
+        <p>{{ event.description }}</p>
+        <p class="small text-secondary">Registration deadline: {{ event.registration_deadline }}</p>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h2 class="h4">Register for this event</h2>
+          <form method="post">
+            <div class="mb-3">
+              <label class="form-label" for="name">Name</label>
+              <input class="form-control" id="name" name="name" required value="{{ request.form.get('name', '') }}">
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="usn">USN</label>
+              <input class="form-control" id="usn" name="usn" required value="{{ request.form.get('usn', '') }}">
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="email">Email</label>
+              <input class="form-control" id="email" name="email" type="email" required
+                     value="{{ request.form.get('email', '') }}">
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="phone">Phone</label>
+              <input class="form-control" id="phone" name="phone" type="tel" required
+                     value="{{ request.form.get('phone', '') }}">
+            </div>
+            <button class="btn btn-primary w-100" type="submit">Submit registration</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

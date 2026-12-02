@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Upcoming events - VVCE EventHub{% endblock %}
+
+{% block content %}
+  <div class="mb-4">
+    <h1 class="h2">Discover campus events</h1>
+    <p class="text-secondary mb-0">Find your next hackathon, workshop, or seminar.</p>
+  </div>
+
+  <form class="row g-2 mb-4" method="get" action="{{ url_for('index') }}">
+    <div class="col-md-7">
+      <label class="visually-hidden" for="search">Search events</label>
+      <input class="form-control" id="search" name="q" type="search"
+             placeholder="Search title, venue, or details" value="{{ search_text }}">
+    </div>
+    <div class="col-md-3">
+      <label class="visually-hidden" for="type">Event type</label>
+      <select class="form-select" id="type" name="type">
+        <option value="">All event types</option>
+        {% for event_type in ["Hackathon", "Workshop", "Seminar"] %}
+          <option value="{{ event_type }}" {% if selected_type == event_type %}selected{% endif %}>
+            {{ event_type }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2 d-grid">
+      <button class="btn btn-primary" type="submit">Search</button>
+    </div>
+  </form>
+
+  <div class="row g-4">
+    {% for event in events %}
+      <div class="col-md-6 col-lg-4">
+        <article class="card h-100 shadow-sm">
+          <img class="card-img-top" src="{{ event.poster_url }}" alt="Poster for {{ event.title }}"
+               style="height: 190px; object-fit: cover;">
+          <div class="card-body d-flex flex-column">
+            <span class="badge text-bg-primary align-self-start mb-2">{{ event.event_type }}</span>
+            <h2 class="h5 card-title">{{ event.title }}</h2>
+            <p class="card-text text-secondary mb-1">{{ event.event_date }} · {{ event.venue }}</p>
+            <p class="card-text">{{ event.description }}</p>
+            <a class="btn btn-outline-primary mt-auto" href="{{ url_for('event_detail', event_id=event.id) }}">
+              View event
+            </a>
+          </div>
+        </article>
+      </div>
+    {% else %}
+      <div class="col">
+        <p class="text-secondary">No upcoming events match your search.</p>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

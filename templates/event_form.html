@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Add event - VVCE EventHub{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <h1 class="h2 mb-4">Add an event</h1>
+      <form class="card card-body shadow-sm" method="post">
+        <div class="mb-3">
+          <label class="form-label" for="title">Title</label>
+          <input class="form-control" id="title" name="title" required value="{{ event.get('title', '') }}">
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="event_type">Type</label>
+          <select class="form-select" id="event_type" name="event_type" required>
+            <option value="">Choose a type</option>
+            {% for event_type in ["Hackathon", "Workshop", "Seminar"] %}
+              <option value="{{ event_type }}" {% if event.get('event_type') == event_type %}selected{% endif %}>
+                {{ event_type }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label" for="event_date">Date</label>
+            <input class="form-control" id="event_date" name="event_date" type="date" required
+                   value="{{ event.get('event_date', '') }}">
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label" for="registration_deadline">Registration deadline</label>
+            <input class="form-control" id="registration_deadline" name="registration_deadline" type="date" required
+                   value="{{ event.get('registration_deadline', '') }}">
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="venue">Venue</label>
+          <input class="form-control" id="venue" name="venue" required value="{{ event.get('venue', '') }}">
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="description">Description</label>
+          <textarea class="form-control" id="description" name="description" rows="4" required>{{ event.get('description', '') }}</textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="poster_url">Poster image URL</label>
+          <input class="form-control" id="poster_url" name="poster_url" type="url" required
+                 value="{{ event.get('poster_url', '') }}">
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-primary" type="submit">Save event</button>
+          <a class="btn btn-outline-secondary" href="{{ url_for('admin_dashboard') }}">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

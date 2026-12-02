@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Registrations - {{ event.title }}{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <a class="text-decoration-none" href="{{ url_for('admin_dashboard') }}">&larr; Admin dashboard</a>
+      <h1 class="h2 mt-2 mb-0">Registrations: {{ event.title }}</h1>
+    </div>
+    <a class="btn btn-outline-primary"
+       href="{{ url_for('download_registrations', event_id=event.id) }}">Download CSV</a>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-striped align-middle bg-white">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>USN</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Registered at</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for registration in registrations %}
+          <tr>
+            <td>{{ registration.name }}</td>
+            <td>{{ registration.usn }}</td>
+            <td>{{ registration.email }}</td>
+            <td>{{ registration.phone }}</td>
+            <td>{{ registration.registered_at }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5" class="text-secondary">No students have registered yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
