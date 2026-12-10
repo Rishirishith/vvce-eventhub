@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eventhub
+  labels:
+    app: eventhub
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: eventhub
+  template:
+    metadata:
+      labels:
+        app: eventhub
+    spec:
+      containers:
+        - name: eventhub
+          image: IMAGE_PLACEHOLDER
+          ports:
+            - containerPort: 5000
+          env:
+            - name: ADMIN_PASSWORD
+              value: "admin123"
+            - name: SECRET_KEY
+              value: "change-me"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 10
